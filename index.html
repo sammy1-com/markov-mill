@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>markov-mill</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>markov-mill</h1>
+    <p class="lede">A language model is a much bigger version of this idea. Here you can see the trade-off between novelty and copying.</p>
+    <p class="hint">Order 1 reads as nonsense. Order 3 or 4 mostly replays the source.</p>
+  </header>
+
+  <section aria-labelledby="src-h">
+    <h2 id="src-h">Source text</h2>
+    <label class="sr" for="source">Source text</label>
+    <textarea id="source" rows="12" spellcheck="false"></textarea>
+    <p class="count" id="srccount"></p>
+  </section>
+
+  <section aria-labelledby="ctl-h" class="controls">
+    <h2 id="ctl-h">Settings</h2>
+    <div class="row">
+      <label for="order">Order <output id="orderout">2</output> <span class="dim">(words of context)</span></label>
+      <input type="range" id="order" min="1" max="4" step="1" value="2">
+    </div>
+    <div class="row">
+      <label for="length">Length <output id="lengthout">100</output> <span class="dim">words</span></label>
+      <input type="range" id="length" min="20" max="300" step="10" value="100">
+    </div>
+    <div class="row inline">
+      <label class="check"><input type="checkbox" id="sentstart" checked> Start at a sentence start</label>
+      <label for="seed">Seed <span class="dim">(optional)</span></label>
+      <input type="text" id="seed" placeholder="any word or number" autocomplete="off">
+    </div>
+    <div class="buttons">
+      <button type="button" id="generate" class="primary">Generate</button>
+      <button type="button" id="copy">Copy</button>
+      <span id="copystatus" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section aria-labelledby="out-h">
+    <h2 id="out-h">Output</h2>
+    <div id="output" class="output" aria-live="polite">Press Generate.</div>
+    <dl class="stats" id="stats">
+      <div><dt>States</dt><dd id="st-states">-</dd></div>
+      <div><dt>Avg choices per state</dt><dd id="st-avg">-</dd></div>
+      <div class="wide"><dt>Longest run copied verbatim from the source</dt><dd id="st-run">-</dd></div>
+    </dl>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
